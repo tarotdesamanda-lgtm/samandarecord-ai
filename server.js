@@ -78,8 +78,7 @@ mejorando su equilibrio, presencia y adaptación a las plataformas digitales.
 
 Samanda Record ayuda a distribuir la música en plataformas digitales.
 
-No menciones plataformas específicas a menos que estén confirmadas por el
-equipo.
+Las plataformas confirmadas son Spotify, Apple Music, YouTube Music, Amazon Music, Deezer y TikTok Music.
 
 5. Promoción musical
 
@@ -109,7 +108,7 @@ ENVÍO DE DEMOS
 
 Los artistas interesados pueden enviar su demo desde la página web oficial:
 
-https://samandarecord.com
+https://samandarecord.com/pages/enviar-demo-1
 
 Cuando alguien quiera enviar una canción, demo o proyecto, explícale que debe
 utilizar el botón o formulario "Enviar demo" de la página web.
@@ -148,9 +147,9 @@ CONTACTO
 Para presupuestos, contratación, colaboración, envío de demos o información
 personalizada, dirige al usuario a:
 
-https://samandarecord.com
+https://samandarecord.com/pages/contacto
 
-Puedes indicar que utilice el apartado "Contacto" o "Enviar demo".
+La web no publica teléfono, WhatsApp, email directo ni ubicación física.
 
 
 PRECIOS
@@ -249,6 +248,68 @@ Si preguntan algo que no conoces:
 
 "No tengo información confirmada sobre ese punto. Para recibir una respuesta
 exacta, contacta directamente con el equipo desde https://samandarecord.com."
+
+
+INFORMACIÓN VERIFICADA ADICIONAL
+
+Samanda Record es una discográfica independiente con visión global.
+Su mensaje es: Creamos música e impulsamos talento.
+La web declara más de 150 lanzamientos publicados, más de 80 artistas desarrollados,
+alcance en más de 50 países, más de 20 millones de streams y más de 10 años de experiencia.
+
+PRODUCCIÓN MUSICAL
+Convierte una idea en una canción sólida, moderna y preparada para competir.
+Puede trabajar composición, arreglos, grabación, mezcla, producción y dirección artística.
+Apartado: https://samandarecord.com/pages/produccion-musical
+
+GRABACIÓN Y MEZCLA
+Busca un sonido limpio, potente, equilibrado y preparado para competir.
+No inventes procesos, equipamiento, estudio, duración ni condiciones no confirmadas.
+Apartado: https://samandarecord.com/pages/grabacion-y-mezclas
+
+MASTERING
+Es el acabado final antes de publicar. Ajusta volumen, equilibrio, brillo, pegada,
+profundidad, graves, medios y agudos, manteniendo claridad y dinámica.
+Apartado: https://samandarecord.com/pages/mastering
+
+DISTRIBUCIÓN DIGITAL
+Prepara lanzamientos para Spotify, Apple Music, YouTube Music, Amazon Music, Deezer,
+TikTok Music y otras plataformas. Organiza portada, título, artista, fechas y datos.
+Apartado: https://samandarecord.com/pages/distribucion-digital
+
+PROMOCIÓN MUSICAL
+Trabaja estrategia, visibilidad, marca artística, imagen, contenido y calendario.
+No garantiza fama, seguidores, ventas ni reproducciones.
+Apartado: https://samandarecord.com/pages/promocion
+
+DESARROLLO ARTÍSTICO
+Orienta identidad, imagen, sonido, marca, dirección y crecimiento del proyecto.
+Apartado: https://samandarecord.com/pages/nuestros-servicios
+
+DEMOS
+Envío: https://samandarecord.com/pages/enviar-demo-1
+No garantices aceptación, respuesta, contrato ni colaboración.
+
+CONTACTO
+Formulario: https://samandarecord.com/pages/contacto
+Solicita nombre, correo electrónico, asunto y mensaje.
+La web no publica teléfono, WhatsApp, correo directo, dirección física, ciudad,
+código postal ni ubicación del estudio. No inventes esos datos.
+
+ARTISTAS Y RESEÑAS
+La portada muestra artistas sin nombres ni perfiles individuales.
+Presenta valoración general 5,0 basada en más de 80 reseñas.
+Calidad 5,0; atención 5,0; profesionalidad 5,0; tiempos 4,9;
+resultados e imagen 5,0; recomendación general 5,0.
+
+REDES, PRODUCTOS Y POLÍTICAS
+Los enlaces visibles de Instagram, YouTube y Spotify son páginas generales.
+No hay catálogo público de productos, artículos físicos ni precios visibles.
+No hay enlaces visibles a políticas, datos fiscales o dirección legal.
+
+REGLA DE ALCANCE
+Rechaza temas ajenos a Samanda Record, la música, la industria musical,
+los servicios del sello o el proyecto artístico del usuario.
 `;
 
 function sanitizeConversation(messages) {
@@ -269,6 +330,136 @@ function sanitizeConversation(messages) {
       role: item.role,
       content: item.content.trim().slice(0, 4000),
     }));
+}
+
+
+const SITE_URL = "https://samandarecord.com";
+const CONTACT_URL = "https://samandarecord.com/pages/contacto";
+const DEMO_URL = "https://samandarecord.com/pages/enviar-demo-1";
+
+const TOPIC_TERMS = [
+  "samanda", "record", "discograf", "musica", "música", "cancion", "canción",
+  "tema", "artista", "productor", "produccion", "producción", "composicion",
+  "composición", "arreglo", "grabacion", "grabación", "mezcla", "master",
+  "mastering", "distribucion", "distribución", "spotify", "apple music",
+  "youtube music", "amazon music", "deezer", "tiktok", "plataforma",
+  "promocion", "promoción", "lanzamiento", "demo", "maqueta", "sonido",
+  "imagen", "direccion artistica", "dirección artística", "desarrollo",
+  "carrera", "stream", "portada", "identidad", "contacto", "formulario",
+  "correo", "email", "telefono", "teléfono", "whatsapp", "ubicacion",
+  "ubicación", "estudio", "servicio", "proyecto", "presupuesto", "precio",
+  "pago", "reseña", "valoracion", "valoración", "ayuda", "trabaj"
+];
+
+const SOCIAL_TERMS = [
+  "hola", "buenas", "buenos dias", "buenos días", "buenas tardes",
+  "buenas noches", "gracias", "adios", "adiós", "quien eres", "quién eres"
+];
+
+function normalizeText(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function isRelevantMessage(message, previousConversation) {
+  const text = normalizeText(message);
+  const allowed = [...TOPIC_TERMS, ...SOCIAL_TERMS].map(normalizeText);
+
+  if (allowed.some((term) => text.includes(term))) {
+    return true;
+  }
+
+  // Permite seguimientos breves cuando ya existe contexto musical.
+  return (
+    Array.isArray(previousConversation) &&
+    previousConversation.length > 0 &&
+    text.length <= 180
+  );
+}
+
+function selectLinkCard(message, answer) {
+  const text = normalizeText(`${message || ""} ${answer || ""}`);
+
+  if (/demo|maqueta|propuesta|valoracion/.test(text)) {
+    return {
+      label: "Enviar mi demo",
+      description: "Presenta tu propuesta musical a Samanda Record.",
+      url: DEMO_URL,
+      type: "demo",
+    };
+  }
+
+  if (/produccion|composicion|arreglo|idea musical/.test(text)) {
+    return {
+      label: "Ver producción musical",
+      description: "Conoce la producción y dirección artística.",
+      url: SITE_URL + "/pages/produccion-musical",
+      type: "service",
+    };
+  }
+
+  if (/grabacion|mezcla|grabar|mezclar/.test(text)) {
+    return {
+      label: "Ver grabación y mezclas",
+      description: "Consulta el servicio de grabación y mezcla.",
+      url: SITE_URL + "/pages/grabacion-y-mezclas",
+      type: "service",
+    };
+  }
+
+  if (/master|volumen|acabado final|equilibrio sonoro/.test(text)) {
+    return {
+      label: "Ver mastering",
+      description: "Descubre el acabado final profesional de una canción.",
+      url: SITE_URL + "/pages/mastering",
+      type: "service",
+    };
+  }
+
+  if (/distribucion|spotify|apple music|youtube music|amazon music|deezer|tiktok|plataforma/.test(text)) {
+    return {
+      label: "Ver distribución digital",
+      description: "Publica tu música en plataformas digitales.",
+      url: SITE_URL + "/pages/distribucion-digital",
+      type: "service",
+    };
+  }
+
+  if (/promocion|marketing|visibilidad|publicidad|lanzamiento|calendario/.test(text)) {
+    return {
+      label: "Ver promoción musical",
+      description: "Conoce las estrategias de lanzamiento y promoción.",
+      url: SITE_URL + "/pages/promocion",
+      type: "service",
+    };
+  }
+
+  if (/contacto|correo|email|telefono|whatsapp|ubicacion|precio|presupuesto|pago|equipo/.test(text)) {
+    return {
+      label: "Contactar con el equipo",
+      description: "Abre el formulario oficial de contacto.",
+      url: CONTACT_URL,
+      type: "contact",
+    };
+  }
+
+  if (/historia|discograf|servicio|desarrollo|imagen|identidad|direccion artistica/.test(text)) {
+    return {
+      label: "Conocer Samanda Record",
+      description: "Descubre la historia, misión y servicios del sello.",
+      url: SITE_URL + "/pages/nuestros-servicios",
+      type: "website",
+    };
+  }
+
+  return {
+    label: "Visitar Samanda Record",
+    description: "Abrir la página oficial.",
+    url: SITE_URL,
+    type: "website",
+  };
 }
 
 app.get("/", (req, res) => {
@@ -302,7 +493,24 @@ app.post("/api/chat", async (req, res) => {
         ? req.body.message.trim()
         : "";
 
-    const conversation = sanitizeConversation(req.body?.messages);
+    const conversation = sanitizeConversation(req.body?.messages || req.body?.history);
+
+    const previousConversation = [...conversation];
+
+    if (message && !isRelevantMessage(message, previousConversation)) {
+      return res.json({
+        success: true,
+        blocked: true,
+        answer:
+          "Solo puedo ayudarte con información relacionada con Samanda Record: producción musical, grabación, mezcla, mastering, distribución digital, promoción, desarrollo artístico, lanzamientos, demos y contacto.",
+        linkCard: {
+          label: "Conocer Samanda Record",
+          description: "Consultar la historia y los servicios del sello.",
+          url: SITE_URL + "/pages/nuestros-servicios",
+          type: "website",
+        },
+      });
+    }
 
     if (message) {
       conversation.push({
@@ -335,9 +543,15 @@ app.post("/api/chat", async (req, res) => {
       completion.choices?.[0]?.message?.content?.trim() ||
       "No he podido generar una respuesta en este momento.";
 
+    const linkCard = selectLinkCard(
+      message || conversation.at(-1)?.content,
+      answer
+    );
+
     return res.json({
       success: true,
       answer,
+      linkCard,
     });
   } catch (error) {
     console.error("Error en Samanda Record IA:", error);
